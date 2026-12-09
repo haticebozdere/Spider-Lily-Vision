@@ -49,10 +49,10 @@ def drawing_spider_lilly(img, center, radius,bloom,angle):
             r=step * current_r
             w_angle=math.sin(step * math.pi) * 0.22 * spread
             curl=(step**2) * 0.35 * spread
-            petal_pts.append([int(cx + r * math.cos(base_angle + curl - w_angle)),
-                              int(cy + r * math.sin(base_angle + curl - w_angle))])
+            petal_pts.append([int(cx + r * math.cos(base_angle + curl + w_angle)),
+                              int(cy + r * math.sin(base_angle + curl + w_angle))])
 
-        cv2.fillPoly(img,[np.array(petal_pts,np.int32)],(25,20,210)),cv2.LINE_AA
+        cv2.fillPoly(img,[np.array(petal_pts,np.int32)],(25,20,210),cv2.LINE_AA)
     cv2.circle(img,(cx,cy),int(7 + 5 *bloom ),(20,15,140),-1,cv2.LINE_AA)
 
 
